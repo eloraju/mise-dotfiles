@@ -48,7 +48,6 @@ usage = "latest"
 "~/.config/yazi" = { mode = "track" }
 "~/.config/zsh/.zshrc" = { mode = "track" }
 "~/.config/zsh/npm_completion.zsh" = { mode = "track" }
-"~/.config/zshrc-mac" = { mode = "track" }
 "~/.zshenv" = { mode = "track" }
 
 [history]

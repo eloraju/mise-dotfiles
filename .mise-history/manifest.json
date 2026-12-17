@@ -80,12 +80,6 @@
       "variants": []
     },
     {
-      "path": "home/.config/zshrc-mac",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    },
-    {
       "path": "home/.zshenv",
       "autosave": true,
       "encrypt": false,

@@ -24,6 +24,7 @@ if status is-interactive
     fzf --fish | source
     zoxide init fish | source
     mise activate fish | source
+    starship init fish | source
 
     # completions for mise-installed tools, written by misecompsync
     set -ga fish_complete_path $XDG_DATA_HOME/mise-completions/fish

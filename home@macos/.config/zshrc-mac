@@ -1,0 +1,5 @@
+# add brew completions AND completions for commands installed with brew
+# this could be removed if the mise hook provides the completions from here
+if [ -d /opt/homebrew/share/zsh/site-functions ]; then
+  FPATH="/opt/homebrew/share/zsh/site-functions:${FPATH}"
+fi

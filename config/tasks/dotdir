@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+#MISE description="Rebuild ~/.dotfiles: links to everything `mise dot` tracks"
+# Layout mirrors $HOME, with a leading "." shown as "dot-":
+#   ~/.config/zsh/.zshrc  ->  ~/.dotfiles/dot-config/zsh/dot-zshrc
+set -euo pipefail
+
+DIR="$HOME/.dotfiles"
+
+# run from $HOME so a project config in the current folder can't add entries
+# only the "entries" list: later lists (omitted, nested) also carry "path" keys
+paths=$(cd "$HOME" && mise dot paths --json |
+  sed -n '/^  "entries": \[/,/^  \]/s/^ *"path": "\(.*\)",\{0,1\}$/\1/p')
+[ -n "$paths" ] || { echo "mise dot paths returned nothing" >&2; exit 1; }
+
+# drop the old links (and folders left empty) so untracked paths disappear;
+# real files someone put here are left alone
+mkdir -p "$DIR"
+find "$DIR" -type l -delete
+find "$DIR" -mindepth 1 -type d -empty -delete
+
+count=0
+while IFS= read -r path; do
+  path="${path%/}"                 # "~/.config/mise/" -> "~/.config/mise"
+  case "$path" in
+    "~/"*) rel="${path#"~/"}" ;;
+    *) echo "skipped (outside home): $path" >&2; continue ;;
+  esac
+  src="$HOME/$rel"
+  [ -e "$src" ] || { echo "skipped (missing): $path" >&2; continue; }
+
+  # .config/zsh/.zshrc -> dot-config/zsh/dot-zshrc
+  shown=$(printf '%s\n' "$rel" | sed -e 's|^\.|dot-|' -e 's|/\.|/dot-|g')
+  link="$DIR/$shown"
+
+  # a parent that is already a link means a tracked folder covers this path;
+  # linking here would write into the real folder behind it
+  parent=$(dirname "$link")
+  covered=""
+  while [ "$parent" != "$DIR" ]; do
+    [ -L "$parent" ] && covered=1
+    parent=$(dirname "$parent")
+  done
+  [ -z "$covered" ] || { echo "skipped (inside a linked folder): $path" >&2; continue; }
+
+  mkdir -p "$(dirname "$link")"
+  ln -s "$src" "$link"
+  count=$((count + 1))
+done <<EOF
+$paths
+EOF
+
+echo "$count links in $DIR"

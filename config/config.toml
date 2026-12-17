@@ -1,16 +1,24 @@
 [tools]
-node = "26"
-python = "3.14"
-rust = "latest"
-antigravity-cli = "latest"
-"npm:typescript-language-server" = "latest"
 "github:alltuner/mise-completions-sync" = "latest" # the command is `misecompsync`
-claude-code = "latest"
-fzf = "latest"
-zoxide = "latest"
-yazi = "latest"
+"npm:typescript-language-server" = "latest"
+antigravity-cli = "latest"
 bun = "latest"
+claude-code = "latest"
+node = "latest"
+python = "latest"
 opencode = "latest"
+rust = "latest"
+zoxide = "latest"
+ripgrep = "latest"
+tealdeer = "latest"
+yazi = "latest"
+bat = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+imagemagick = "latest"
+gum = "latest"
+tmux = "latest"
 
 # Write shell completions for each tool mise installs, into
 # ~/.local/share/mise-completions/<shell>/ (added to fpath in .zshrc).
@@ -18,27 +26,20 @@ opencode = "latest"
 [hooks]
 postinstall = "command -v misecompsync >/dev/null && misecompsync --new-only --quiet || true"
 
-# Installed only by `mise bootstrap` / `mise bootstrap packages apply`.
-# A key without a prefix uses the machine's own manager: pacman on Arch, brew on macOS.
-# `os` limits an entry to one operating system. A prefixed entry (aur:, brew-cask:)
-# is skipped by itself where that manager does not exist.
 [bootstrap.packages]
 # everywhere
-bat = "latest"
-btop = "latest"
-eza = "latest"
-fd = "latest"
-gum = "latest"
-imagemagick = "latest"
+fish = "latest"
 luarocks = "latest"
 neovim = "latest"
-ripgrep = "latest"
-tealdeer = "latest"
-tmux = "latest"
+tailscale = "latest"
 usage = "latest"
+btop = "latest"
 
 # macOS
+"brew-cask:1password" = { os = "macos" }
+"brew-cask:1password-cli" = { os = "macos" }
 "brew-cask:flameshot" = { os = "macos" }
+"brew-cask:netbird-app" = { os = "macos" }
 oh-my-posh = { os = "macos" }
 
 # Linux
@@ -46,18 +47,18 @@ bluetui = { os = "linux" }
 docker = { os = "linux" }
 impala = { os = "linux" }
 man-db = { os = "linux" }
-tailscale = { os = "linux" }
-wiremix = { os = "linux" }
 zsh = { os = "linux" }
-"aur:1password" = { os = "linux" }
 "aur:1password-cli" = { os = "linux" }
+"aur:netbird" = { os = "linux" }
 "aur:oh-my-posh-bin" = { os = "linux" }
 
-"aur:bazecor" = { os = "linux", env = "desktop" }
 flameshot = { os = "linux", env = "desktop" }
 fnott = { os = "linux", env = "desktop" }
 ghostty = { os = "linux", env = "desktop" }
 hyprland = { os = "linux", env = "desktop" }
+wiremix = { os = "linux", env = "desktop" }
+"aur:1password" = { os = "linux", env = "desktop" }
+"aur:bazecor" = { os = "linux", env = "desktop" }
 
 [dotfiles]
 "~/.bin" = { mode = "track" }

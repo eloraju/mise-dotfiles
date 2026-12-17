@@ -26,6 +26,12 @@
       "variants": []
     },
     {
+      "path": "home/.config/fish",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.config/funcrc",
       "autosave": true,
       "encrypt": false,

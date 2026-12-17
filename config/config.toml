@@ -36,6 +36,7 @@ usage = "latest"
 "~/.bin" = { mode = "track" }
 "~/.config/aliasrc" = { mode = "track" }
 "~/.config/env" = { mode = "track" }
+"~/.config/fish" = { mode = "track" }
 "~/.config/funcrc" = { mode = "track" }
 "~/.config/mise" = { mode = "track" }
 "~/.config/newvim" = { mode = "track" }

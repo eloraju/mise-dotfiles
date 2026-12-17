@@ -43,7 +43,6 @@ source ~/.config/env
 # init mac stuff only on mac
 if [ "$(uname)" = "Darwin" ]; then
   source "$XDG_CONFIG_HOME/zshrc-mac"
-  source "$XDG_CONFIG_HOME/env-mac"
 fi
 
 # Source envs so rest of the rc-file has access to extra binaries
@@ -86,7 +85,3 @@ fi
 autoload -Uz compinit
 compinit
 _comp_options+=(globdots)
-
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

@@ -9,6 +9,8 @@ claude-code = "latest"
 fzf = "latest"
 zoxide = "latest"
 yazi = "latest"
+bun = "latest"
+opencode = "latest"
 
 # Write shell completions for each tool mise installs, into
 # ~/.local/share/mise-completions/<shell>/ (added to fpath in .zshrc).
@@ -46,6 +48,7 @@ usage = "latest"
 "~/.config/yazi" = { mode = "track" }
 "~/.config/zsh/.zshrc" = { mode = "track" }
 "~/.config/zsh/npm_completion.zsh" = { mode = "track" }
+"~/.config/zshrc-mac" = { mode = "track" }
 "~/.zshenv" = { mode = "track" }
 
 [history]

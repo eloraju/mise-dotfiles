@@ -20,6 +20,8 @@ imagemagick = "latest"
 gum = "latest"
 tmux = "latest"
 fnox = "latest"
+starship = "latest"
+deno = "latest"
 
 # Write shell completions for each tool mise installs, into
 # ~/.local/share/mise-completions/<shell>/ (added to fpath in .zshrc).
@@ -41,6 +43,7 @@ btop = "latest"
 "brew-cask:1password-cli" = { os = "macos" }
 "brew-cask:flameshot" = { os = "macos" }
 "brew-cask:netbird-app" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
 oh-my-posh = { os = "macos" }
 
 # Linux

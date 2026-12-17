@@ -1,0 +1,42 @@
+[tools]
+node = "26"
+python = "3.14"
+rust = "latest"
+antigravity-cli = "latest"
+"npm:typescript-language-server" = "latest"
+"github:alltuner/mise-completions-sync" = "latest" # the command is `misecompsync`
+claude-code = "latest"
+fzf = "latest"
+zoxide = "latest"
+yazi = "latest"
+
+# Write shell completions for each tool mise installs, into
+# ~/.local/share/mise-completions/<shell>/ (added to fpath in .zshrc).
+# Guarded so an install still succeeds before misecompsync itself exists.
+[hooks]
+postinstall = "command -v misecompsync >/dev/null && misecompsync --new-only --quiet || true"
+
+# Installed only by `mise bootstrap` / `mise bootstrap packages apply`.
+# A key without a prefix uses the machine's own manager: pacman on Arch, brew on macOS.
+[bootstrap.packages]
+bat = "latest"
+btop = "latest"
+eza = "latest"
+fd = "latest"
+gum = "latest"
+imagemagick = "latest"
+luarocks = "latest"
+neovim = "latest"
+ripgrep = "latest"
+tealdeer = "latest"
+tmux = "latest"
+usage = "latest"
+
+[dotfiles]
+"~/.bin" = { mode = "track" }
+"~/.config/mise" = { mode = "track" }
+"~/.config/newvim" = { mode = "track" }
+"~/.config/nvim" = { mode = "track" }
+"~/.config/ohmyposh" = { mode = "track" }
+"~/.config/tmux" = { mode = "track" }
+"~/.config/yazi" = { mode = "track" }

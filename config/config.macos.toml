@@ -1,0 +1,3 @@
+[bootstrap.packages]
+"brew-cask:flameshot" = "latest"
+oh-my-posh = "latest"

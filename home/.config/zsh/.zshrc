@@ -48,23 +48,27 @@ fi
 # Source envs so rest of the rc-file has access to extra binaries
 source ~/.config/zsh/npm_completion.zsh
 
+fpath+=("$HOME/.local/share/zsh/site-functions")
+# completions for mise-installed tools, written by misecompsync
+fpath+=("${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions/zsh")
+
+autoload -Uz compinit
+compinit
+_comp_options+=(globdots)
+
 # init different cli tools
 eval "$(mise activate zsh)"
-source <(fzf --zsh)
-eval "$(zoxide init zsh)"
-eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/prompt.yml)"
-eval "$(op completion zsh)"
-eval "$(docker completion zsh)"
+which fzf >/dev/null && source <(fzf --zsh)
+which zoxide >/dev/null && eval "$(zoxide init zsh)"
+which oh-my-posh >/dev/null && eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/prompt.yml)"
+which op >/dev/null && eval "$(op completion zsh)"
+which docker >/dev/null && eval "$(docker completion zsh)"
+which pnpm >/dev/null && eval "$(pnpm completion zsh)"
 
 # Source functions and aliases after everything else so defaults from inits don't override these
 source ~/.config/aliasrc
 source ~/.config/funcrc
 
-fpath+=("$HOME/.local/share/zsh/site-functions")
-# completions for mise-installed tools, written by misecompsync
-fpath+=("${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions/zsh")
-
-which pnpm &>/dev/null && eval "$(pnpm completion zsh)"
 # Start tmux (only for interactive shells, not inside Rex)
 if [ -z "$TMUX" ] && [[ -o interactive ]] && [ "$TERM_PROGRAM" != "rex" ]; then
   SESSION_CWD=${HOME}
@@ -80,8 +84,3 @@ if [ -z "$TMUX" ] && [[ -o interactive ]] && [ "$TERM_PROGRAM" != "rex" ]; then
 
   tmux new-session -A -s "$SESSION_NAME" -c $SESSION_CWD
 fi
-
-# compinit after everything else is setup
-autoload -Uz compinit
-compinit
-_comp_options+=(globdots)

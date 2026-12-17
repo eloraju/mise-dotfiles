@@ -20,7 +20,10 @@ postinstall = "command -v misecompsync >/dev/null && misecompsync --new-only --q
 
 # Installed only by `mise bootstrap` / `mise bootstrap packages apply`.
 # A key without a prefix uses the machine's own manager: pacman on Arch, brew on macOS.
+# `os` limits an entry to one operating system. A prefixed entry (aur:, brew-cask:)
+# is skipped by itself where that manager does not exist.
 [bootstrap.packages]
+# everywhere
 bat = "latest"
 btop = "latest"
 eza = "latest"
@@ -33,6 +36,28 @@ ripgrep = "latest"
 tealdeer = "latest"
 tmux = "latest"
 usage = "latest"
+
+# macOS
+"brew-cask:flameshot" = { os = "macos" }
+oh-my-posh = { os = "macos" }
+
+# Linux
+bluetui = { os = "linux" }
+docker = { os = "linux" }
+impala = { os = "linux" }
+man-db = { os = "linux" }
+tailscale = { os = "linux" }
+wiremix = { os = "linux" }
+zsh = { os = "linux" }
+"aur:1password" = { os = "linux" }
+"aur:1password-cli" = { os = "linux" }
+"aur:oh-my-posh-bin" = { os = "linux" }
+
+"aur:bazecor" = { os = "linux", env = "desktop" }
+flameshot = { os = "linux", env = "desktop" }
+fnott = { os = "linux", env = "desktop" }
+ghostty = { os = "linux", env = "desktop" }
+hyprland = { os = "linux", env = "desktop" }
 
 [dotfiles]
 "~/.bin" = { mode = "track" }
@@ -50,6 +75,7 @@ usage = "latest"
 "~/.config/zsh/.zshrc" = { mode = "track" }
 "~/.config/zsh/npm_completion.zsh" = { mode = "track" }
 "~/.config/zshrc-mac" = { mode = "track", variants = [{ os = "macos" }] }
+"~/.local/share/fonts" = { mode = "track" }
 "~/.zshenv" = { mode = "track" }
 
 [history]

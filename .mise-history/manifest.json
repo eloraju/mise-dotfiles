@@ -108,6 +108,12 @@
       ]
     },
     {
+      "path": "home/.local/share/fonts",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.zshenv",
       "autosave": true,
       "encrypt": false,
@@ -118,5 +124,8 @@
     "~/.config/fish/fish_variables"
   ],
   "recipients": [],
-  "permissions": {}
+  "permissions": {
+    "home/.local": 448,
+    "home/.local/share": 448
+  }
 }

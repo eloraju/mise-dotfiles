@@ -68,13 +68,21 @@
       "variants": []
     },
     {
+      "path": "home/.config/zsh/.zshrc",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.zshenv",
       "autosave": true,
       "encrypt": false,
       "variants": []
     }
   ],
-  "exclude": [],
+  "exclude": [
+    "~/.config/fish/fish_variables"
+  ],
   "recipients": [],
   "permissions": {}
 }

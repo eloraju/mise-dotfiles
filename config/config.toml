@@ -44,4 +44,8 @@ usage = "latest"
 "~/.config/ohmyposh" = { mode = "track" }
 "~/.config/tmux" = { mode = "track" }
 "~/.config/yazi" = { mode = "track" }
+"~/.config/zsh/.zshrc" = { mode = "track" }
 "~/.zshenv" = { mode = "track" }
+
+[history]
+exclude = ["~/.config/fish/fish_variables"]

@@ -74,6 +74,12 @@
       "variants": []
     },
     {
+      "path": "home/.config/zsh/npm_completion.zsh",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.zshenv",
       "autosave": true,
       "encrypt": false,

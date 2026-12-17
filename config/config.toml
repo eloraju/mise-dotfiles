@@ -45,6 +45,7 @@ usage = "latest"
 "~/.config/tmux" = { mode = "track" }
 "~/.config/yazi" = { mode = "track" }
 "~/.config/zsh/.zshrc" = { mode = "track" }
+"~/.config/zsh/npm_completion.zsh" = { mode = "track" }
 "~/.zshenv" = { mode = "track" }
 
 [history]

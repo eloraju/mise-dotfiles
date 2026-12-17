@@ -14,6 +14,24 @@
       "variants": []
     },
     {
+      "path": "home/.config/aliasrc",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/env",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/funcrc",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.config/newvim",
       "autosave": true,
       "encrypt": false,

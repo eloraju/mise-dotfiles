@@ -34,6 +34,9 @@ usage = "latest"
 
 [dotfiles]
 "~/.bin" = { mode = "track" }
+"~/.config/aliasrc" = { mode = "track" }
+"~/.config/env" = { mode = "track" }
+"~/.config/funcrc" = { mode = "track" }
 "~/.config/mise" = { mode = "track" }
 "~/.config/newvim" = { mode = "track" }
 "~/.config/nvim" = { mode = "track" }

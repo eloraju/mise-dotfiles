@@ -19,6 +19,7 @@ fzf = "latest"
 imagemagick = "latest"
 gum = "latest"
 tmux = "latest"
+fnox = "latest"
 
 # Write shell completions for each tool mise installs, into
 # ~/.local/share/mise-completions/<shell>/ (added to fpath in .zshrc).

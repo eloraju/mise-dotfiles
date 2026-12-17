@@ -54,3 +54,5 @@ usage = "latest"
 
 [history]
 exclude = ["~/.config/fish/fish_variables"]
+git_name = "Eloraju"
+git_email = "juuso.er@gmail.com"

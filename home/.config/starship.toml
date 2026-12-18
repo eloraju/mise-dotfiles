@@ -1,0 +1,80 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Mirrors ~/.config/ohmyposh/prompt.yml.
+
+add_newline = true
+palette = 'omp'
+
+format = """
+${env_var.SSH_CONNECTION}$username$hostname$directory$python$git_branch$git_commit$git_status
+$character"""
+
+continuation_prompt = '[❯❯](omp_green)'
+
+# Prefixed names so the terminal's own red/yellow/cyan stay available.
+[palettes.omp]
+omp_white = '#E0DEF4'
+omp_green = '#59C9A5'
+omp_red = '#D81E5B'
+omp_py = '#FFE873'
+omp_purple = '#B381C5'
+
+# Session: "[ user@host] ", over SSH only.
+[env_var.SSH_CONNECTION]
+format = '[\[ ]($style)'
+style = 'omp_white'
+
+[username]
+format = '[$user@]($style)'
+style_user = 'omp_white'
+style_root = 'omp_white'
+
+[hostname]
+ssh_only = true
+format = '[$hostname\]]($style) '
+style = 'omp_white'
+
+# Path: full, never shortened.
+[directory]
+format = '[$path]($style) '
+style = 'cyan'
+truncation_length = 0
+truncate_to_repo = false
+
+# Python: only the active virtualenv, "( name) ".
+[python]
+format = '([\( $virtualenv\)]($style) )'
+style = 'omp_py'
+
+# Git: "󰊢 branch↓↑$ [working][staged]".
+[git_branch]
+format = '[󰊢 $branch]($style)'
+style = 'omp_purple'
+only_attached = true
+
+[git_commit]
+format = '[󰊢 detached at @$hash]($style)'
+style = 'omp_purple'
+
+[git_status]
+format = '([$ahead_behind$stashed](red)) ([\[$untracked$worktree_modified$worktree_deleted$conflicted\]](red))([\[$index_added$index_modified$index_deleted\]](yellow))'
+ahead = '↑'
+behind = '↓'
+diverged = '↓↑'
+stashed = '\$'
+untracked = '?$count'
+worktree_modified = '~$count'
+worktree_deleted = '-$count'
+conflicted = 'x$count'
+index_added = '+$count'
+index_modified = '~$count'
+index_deleted = '-$count'
+
+# Second line: green after success, red after a failure, same glyph in vi modes.
+[character]
+success_symbol = '[❯](omp_green)'
+error_symbol = '[❯](omp_red)'
+vimcmd_symbol = '[❯](omp_green)'
+vimcmd_visual_symbol = '[❯](omp_green)'
+vimcmd_replace_symbol = '[❯](omp_green)'
+vimcmd_replace_one_symbol = '[❯](omp_green)'

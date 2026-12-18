@@ -52,7 +52,19 @@
       ]
     },
     {
+      "path": "home/.config/hypr",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.config/newvim",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/noctalia",
       "autosave": true,
       "encrypt": false,
       "variants": []

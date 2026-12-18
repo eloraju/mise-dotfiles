@@ -21,7 +21,6 @@ gum = "latest"
 tmux = "latest"
 fnox = "latest"
 starship = "latest"
-deno = "latest"
 
 # Write shell completions for each tool mise installs, into
 # ~/.local/share/mise-completions/<shell>/ (added to fpath in .zshrc).
@@ -71,8 +70,10 @@ wiremix = { os = "linux", env = "desktop" }
 "~/.config/fish" = { mode = "track" }
 "~/.config/funcrc" = { mode = "track" }
 "~/.config/ghostty" = { mode = "track", variants = [{ os = "macos" }] }
+"~/.config/hypr" = { mode = "track" }
 "~/.config/mise" = { mode = "track" }
 "~/.config/newvim" = { mode = "track" }
+"~/.config/noctalia" = { mode = "track" }
 "~/.config/nvim" = { mode = "track" }
 "~/.config/ohmyposh" = { mode = "track" }
 "~/.config/starship.toml" = { mode = "track" }

@@ -21,9 +21,9 @@ if status is-interactive
     end
 
     # init different cli tools
+    mise activate fish | source
     fzf --fish | source
     zoxide init fish | source
-    mise activate fish | source
     starship init fish | source
 
     # completions for mise-installed tools, written by misecompsync
